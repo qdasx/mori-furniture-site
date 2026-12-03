@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments-en :: pageHeadEn('Contact')}"></head>
+<body>
+
+<header th:replace="~{layout/fragments-en :: headerEn('contact')}"></header>
+
+<div class="page-banner"
+     th:style="'background-image: linear-gradient(180deg, rgba(43,33,24,0.35) 0%, rgba(43,33,24,0.72) 100%), url(' + ${settings['wallpaper_contact']} + ');'">
+    <div class="wrap">
+        <h1>Contact</h1>
+        <p>Questions about a chair, a piece of wood, or a commission — we are happy to talk.</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="wrap contact-layout">
+        <div class="contact-info">
+            <h3 class="filter-title">Workshop &amp; showroom</h3>
+            <dl class="contact-list">
+                <div>
+                    <dt>Address</dt>
+                    <dd th:text="${enAddress}">Address</dd>
+                </div>
+                <div>
+                    <dt>Phone</dt>
+                    <dd th:text="${enPhone}">Phone</dd>
+                </div>
+                <div>
+                    <dt>Email</dt>
+                    <dd th:text="${settings['footer_email']}">Email</dd>
+                </div>
+            </dl>
+            <p class="contact-hours">Closed Tuesdays · 10:00–19:00 on other days · Visits by appointment</p>
+        </div>
+
+        <div class="contact-form">
+            <h3 class="filter-title">Send a message</h3>
+            <p th:if="${param.ok != null}" class="form-success">Thanks — we will be in touch shortly.</p>
+            <form th:action="@{/inquiry}" method="post">
+                <input type="hidden" name="back" value="/contact"/>
+                <label>
+                    <span>Name</span>
+                    <input type="text" name="name" required maxlength="32" placeholder="Your name"/>
+                </label>
+                <label>
+                    <span>Phone</span>
+                    <input type="tel" name="phone" maxlength="20" placeholder="With country code"/>
+                </label>
+                <label>
+                    <span>Email</span>
+                    <input type="email" name="email" maxlength="64" placeholder="Optional"/>
+                </label>
+                <label>
+                    <span>Message</span>
+                    <textarea name="message" rows="5" maxlength="600" placeholder="For example: a 1.4 m dining table seating six"></textarea>
+                </label>
+                <button type="submit" class="btn btn-dark">Send</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{layout/fragments-en :: footerEn}"></footer>
+
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

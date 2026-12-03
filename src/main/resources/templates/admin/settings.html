@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments :: adminHead('网站设置')}"></head>
+<body class="admin-body">
+
+<div class="admin-wrap">
+    <aside th:replace="~{layout/fragments :: adminSidebar('settings')}"></aside>
+
+    <main class="admin-main">
+        <div class="admin-bar">
+            <h1>网站设置</h1>
+            <span class="admin-bar-note">文字与壁纸都在这里改，保存后前台立即生效</span>
+        </div>
+
+        <div class="admin-content">
+            <p th:if="${param.saved != null}" class="form-success">已保存。</p>
+
+            <form class="admin-form" th:action="@{/admin/settings}" method="post" enctype="multipart/form-data">
+                <!-- 说明：字段名与 SiteSetting 的 key 同名，直接整表写入 -->
+
+                <fieldset class="form-fieldset">
+                    <legend>基本信息</legend>
+                    <div class="form-row form-row-2">
+                        <label>
+                            <span>站点名称</span>
+                            <input type="text" name="site_name" th:value="${settings['site_name']}" placeholder="MORI 家具"/>
+                        </label>
+                        <label>
+                            <span>Logo 文字</span>
+                            <input type="text" name="site_logo_text" th:value="${settings['site_logo_text']}" placeholder="MORI 家具"/>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-fieldset">
+                    <legend>页面壁纸（可上传图片，也可填 URL）</legend>
+                    <p class="form-hint">首页 Hero、产品页、关于页、联系页顶部横幅，分别独立设置。上传的图只替换对应一张。</p>
+
+                    <div class="wallpaper-grid">
+                        <div class="wallpaper-item">
+                            <span class="label-only">首页</span>
+                            <div class="upload-preview preview-lg">
+                                <img id="wp_home" th:src="${settings['wallpaper_home']}" alt="首页壁纸预览"/>
+                            </div>
+                            <input type="text" name="wallpaper_home" th:value="${settings['wallpaper_home']}"
+                                   placeholder="粘贴图片 URL" oninput="previewUrl(this, 'wp_home')"/>
+                            <label class="file-pick">
+                                上传替换
+                                <input type="file" name="wallpaper_home_file" accept="image/*" onchange="previewFile(this, 'wp_home')"/>
+                            </label>
+                        </div>
+
+                        <div class="wallpaper-item">
+                            <span class="label-only">产品页</span>
+                            <div class="upload-preview preview-lg">
+                                <img id="wp_products" th:src="${settings['wallpaper_products']}" alt="产品页壁纸预览"/>
+                            </div>
+                            <input type="text" name="wallpaper_products" th:value="${settings['wallpaper_products']}"
+                                   placeholder="粘贴图片 URL" oninput="previewUrl(this, 'wp_products')"/>
+                            <label class="file-pick">
+                                上传替换
+                                <input type="file" name="wallpaper_products_file" accept="image/*" onchange="previewFile(this, 'wp_products')"/>
+                            </label>
+                        </div>
+
+                        <div class="wallpaper-item">
+                            <span class="label-only">关于页</span>
+                            <div class="upload-preview preview-lg">
+                                <img id="wp_about" th:src="${settings['wallpaper_about']}" alt="关于页壁纸预览"/>
+                            </div>
+                            <input type="text" name="wallpaper_about" th:value="${settings['wallpaper_about']}"
+                                   placeholder="粘贴图片 URL" oninput="previewUrl(this, 'wp_about')"/>
+                            <label class="file-pick">
+                                上传替换
+                                <input type="file" name="wallpaper_about_file" accept="image/*" onchange="previewFile(this, 'wp_about')"/>
+                            </label>
+                        </div>
+
+                        <div class="wallpaper-item">
+                            <span class="label-only">联系页</span>
+                            <div class="upload-preview preview-lg">
+                                <img id="wp_contact" th:src="${settings['wallpaper_contact']}" alt="联系页壁纸预览"/>
+                            </div>
+                            <input type="text" name="wallpaper_contact" th:value="${settings['wallpaper_contact']}"
+                                   placeholder="粘贴图片 URL" oninput="previewUrl(this, 'wp_contact')"/>
+                            <label class="file-pick">
+                                上传替换
+                                <input type="file" name="wallpaper_contact_file" accept="image/*" onchange="previewFile(this, 'wp_contact')"/>
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-fieldset">
+                    <legend>首页文案</legend>
+                    <div class="form-row">
+                        <label>
+                            <span>首页标语（支持换行，展示在 Hero 上）</span>
+                            <textarea name="hero_slogan" rows="3" th:text="${settings['hero_slogan']}" placeholder="木作 · 日常"></textarea>
+                        </label>
+                    </div>
+                    <div class="form-row form-row-2">
+                        <label>
+                            <span>品牌故事标题</span>
+                            <input type="text" name="story_title" th:value="${settings['story_title']}" placeholder="关于一把椅子的十年"/>
+                        </label>
+                        <label>
+                            <span>品牌故事大图</span>
+                            <input type="text" name="story_image_url" th:value="${settings['story_image_url']}"
+                                   placeholder="选填，留空使用「关于页壁纸」"/>
+                        </label>
+                    </div>
+                    <div class="form-row">
+                        <label>
+                            <span>品牌故事正文</span>
+                            <textarea name="story_content" rows="6" th:text="${settings['story_content']}" placeholder="工坊的故事，写实一点"></textarea>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-fieldset">
+                    <legend>前台悬浮咨询</legend>
+                    <div class="form-row form-row-2">
+                        <label>
+                            <span>联系电话</span>
+                            <input type="text" name="contact_phone" th:value="${settings['contact_phone']}" placeholder="0574-8888 6666"/>
+                        </label>
+                        <label>
+                            <span>微信号</span>
+                            <input type="text" name="contact_wechat" th:value="${settings['contact_wechat']}" placeholder="mori_furniture"/>
+                        </label>
+                    </div>
+                    <div class="form-row">
+                        <label>
+                            <span>微信二维码图片路径（可填 URL 或 /images/xxx.png）</span>
+                            <input type="text" name="contact_wechat_qr" th:value="${settings['contact_wechat_qr']}" placeholder="/images/wechat-qr.png"/>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-fieldset">
+                    <legend>首页定制流程</legend>
+                    <p class="form-hint">5 个步骤：标题 + 一句说明</p>
+                    <div class="form-row form-row-2">
+                        <label>
+                            <span>步骤1 - 标题</span>
+                            <input type="text" name="process_step1_title" th:value="${settings['process_step1_title']}"/>
+                        </label>
+                        <label>
+                            <span>步骤1 - 说明</span>
+                            <input type="text" name="process_step1_desc" th:value="${settings['process_step1_desc']}"/>
+                        </label>
+                    </div>
+                    <div class="form-row form-row-2">
+                        <label>
+                            <span>步骤2 - 标题</span>
+                            <input type="text" name="process_step2_title" th:value="${settings['process_step2_title']}"/>
+                        </label>
+                        <label>
+                            <span>步骤2 - 说明</span>
+                            <input type="text" name="process_step2_desc" th:value="${settings['process_step2_desc']}"/>
+                        </label>
+                    </div>
+                    <div class="form-row form-row-2">
+                        <label>
+                            <span>步骤3 - 标题</span>
+                            <input type="text" name="process_step3_title" th:value="${settings['process_step3_title']}"/>
+                        </label>
+                        <label>
+                            <span>步骤3 - 说明</span>
+                            <input type="text" name="process_step3_desc" th:value="${settings['process_step3_desc']}"/>
+                        </label>
+                    </div>
+                    <div class="form-row form-row-2">
+                        <label>
+                            <span>步骤4 - 标题</span>
+                            <input type="text" name="process_step4_title" th:value="${settings['process_step4_title']}"/>
+                        </label>
+                        <label>
+                            <span>步骤4 - 说明</span>
+                            <input type="text" name="process_step4_desc" th:value="${settings['process_step4_desc']}"/>
+                        </label>
+                    </div>
+                    <div class="form-row form-row-2">
+                        <label>
+                            <span>步骤5 - 标题</span>
+                            <input type="text" name="process_step5_title" th:value="${settings['process_step5_title']}"/>
+                        </label>
+                        <label>
+                            <span>步骤5 - 说明</span>
+                            <input type="text" name="process_step5_desc" th:value="${settings['process_step5_desc']}"/>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-fieldset">
+                    <legend>页脚信息</legend>
+                    <div class="form-row form-row-2">
+                        <label>
+                            <span>地址</span>
+                            <input type="text" name="footer_address" th:value="${settings['footer_address']}"/>
+                        </label>
+                        <label>
+                            <span>电话</span>
+                            <input type="text" name="footer_phone" th:value="${settings['footer_phone']}"/>
+                        </label>
+                    </div>
+                    <div class="form-row form-row-2">
+                        <label>
+                            <span>邮箱</span>
+                            <input type="text" name="footer_email" th:value="${settings['footer_email']}"/>
+                        </label>
+                        <label>
+                            <span>备案号</span>
+                            <input type="text" name="footer_icp" th:value="${settings['footer_icp']}"/>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-dark">保存全部设置</button>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+
+<script th:src="@{/js/admin.js}"></script>
+</body>
+</html>

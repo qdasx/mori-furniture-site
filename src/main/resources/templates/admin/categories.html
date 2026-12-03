@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments :: adminHead('分类管理')}"></head>
+<body class="admin-body">
+
+<div class="admin-wrap">
+    <aside th:replace="~{layout/fragments :: adminSidebar('categories')}"></aside>
+
+    <main class="admin-main">
+        <div class="admin-bar">
+            <h1 th:text="${category != null ? '编辑分类' : '新增分类'}">新增分类</h1>
+        </div>
+
+        <div class="admin-content">
+            <p th:if="${error}" class="form-error" th:text="${error}">错误</p>
+
+            <form class="admin-form" th:action="@{/admin/categories/save}" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="id" th:value="${category != null ? category.id : ''}"/>
+
+                <div class="form-row form-row-3">
+                    <label>
+                        <span>名称</span>
+                        <input type="text" name="name" required maxlength="32" th:value="${category != null ? category.name : ''}" placeholder="沙发"/>
+                    </label>
+                    <label>
+                        <span>URL 片段（英文）</span>
+                        <input type="text" name="slug" maxlength="32" th:value="${category != null ? category.slug : ''}" placeholder="sofa"/>
+                    </label>
+                    <label>
+                        <span>排序</span>
+                        <input type="number" name="sortOrder" th:value="${category != null ? category.sortOrder : 0}"/>
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <span class="label-only">封面图</span>
+                    <div class="upload-box">
+                        <div class="upload-preview">
+                            <img id="catCoverPreview"
+                                 th:src="${category != null && category.coverImage != null ? category.coverImage : ''}"
+                                 alt="封面预览"/>
+                            <span class="upload-placeholder" th:unless="${category != null && category.coverImage != null}">暂无图片</span>
+                        </div>
+                        <div class="upload-fields">
+                            <label class="file-pick">
+                                上传图片
+                                <input type="file" name="coverFile" accept="image/*" onchange="previewFile(this, 'catCoverPreview')"/>
+                            </label>
+                            <span class="upload-sep">或</span>
+                            <input class="text-input-inline" type="text" name="coverImage"
+                                   th:value="${category != null ? category.coverImage : ''}"
+                                   placeholder="粘贴图片 URL"
+                                   oninput="previewUrl(this, 'catCoverPreview')"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-dark" th:text="${category != null ? '保存修改' : '新增分类'}">保存</button>
+                    <a class="btn btn-ghost" th:if="${category != null}" th:href="@{/admin/categories}">取消编辑</a>
+                </div>
+            </form>
+
+            <div class="admin-divider"></div>
+
+            <table class="admin-table">
+                <thead>
+                <tr>
+                    <th>封面</th>
+                    <th>名称</th>
+                    <th>URL 片段</th>
+                    <th>排序</th>
+                    <th class="th-actions">操作</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="cat : ${categories}">
+                    <td class="td-thumb">
+                        <img th:src="${cat.coverImage}" th:alt="${cat.name}"/>
+                    </td>
+                    <td class="td-name" th:text="${cat.name}">沙发</td>
+                    <td th:text="${cat.slug}">sofa</td>
+                    <td th:text="${cat.sortOrder}">1</td>
+                    <td class="td-actions">
+                        <a th:href="@{/admin/categories(id=${cat.id})}">编辑</a>
+                        <form th:action="@{/admin/categories/delete}" method="post" class="inline-form"
+                              onsubmit="return confirmDelete('删除后该分类下的产品会失去分类，确定？')">
+                            <input type="hidden" name="id" th:value="${cat.id}"/>
+                            <button type="submit" class="link-danger">删除</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<script th:src="@{/js/admin.js}"></script>
+</body>
+</html>

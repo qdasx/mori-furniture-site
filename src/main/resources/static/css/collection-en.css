@@ -1,0 +1,177 @@
+/* Collection landing page, modelled on the storage page of the design PDF. */
+
+.cl-landing {
+    padding-bottom: 96px;
+    color: #000;
+    font-family: "Inter", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.cl-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #8a7f70;
+    margin: 0 0 18px;
+}
+
+.cl-title {
+    font-size: clamp(44px, 5vw, 72px);
+    line-height: 1.02;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0 0 24px;
+}
+
+.cl-lead {
+    font-size: 22px;
+    line-height: 1.55;
+    font-weight: 600;
+    max-width: 430px;
+    margin: 0 0 32px;
+    color: #1b1b1b;
+}
+
+.cl-btn {
+    display: inline-block;
+    background: #000;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 18px 32px;
+    border-radius: 8px;
+}
+
+.cl-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.cl-hero,
+.cl-block {
+    display: grid;
+    grid-template-columns: 0.42fr 0.58fr;
+    gap: 56px;
+    align-items: center;
+}
+
+.cl-hero {
+    padding-top: 24px;
+}
+
+.cl-block {
+    margin-top: 132px;
+}
+
+.cl-block-flip {
+    grid-template-columns: 0.58fr 0.42fr;
+}
+
+.cl-media img,
+.cl-hero-media img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.cl-h2 {
+    font-size: clamp(28px, 3vw, 42px);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 24px;
+}
+
+.cl-cards {
+    margin-top: 132px;
+    text-align: center;
+}
+
+.cl-cards .cl-label,
+.cl-cards .cl-h2 {
+    text-align: center;
+}
+
+.cl-cards .cl-h2 {
+    margin-bottom: 44px;
+}
+
+.cl-card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    text-align: left;
+}
+
+.cl-card img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+    background: #f3f1ec;
+}
+
+.cl-card-name {
+    display: block;
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.cl-card-link {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.cl-panel {
+    background: #f3f4ee;
+    padding: 56px;
+}
+
+.cl-media-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 20px;
+}
+
+.cl-media-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.cl-media-grid img:first-child {
+    grid-row: span 2;
+}
+
+@media (max-width: 900px) {
+    .cl-hero,
+    .cl-block,
+    .cl-block-flip {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .cl-block {
+        margin-top: 72px;
+    }
+
+    .cl-cards {
+        margin-top: 72px;
+    }
+
+    .cl-card-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .cl-panel {
+        padding: 32px 24px;
+    }
+}

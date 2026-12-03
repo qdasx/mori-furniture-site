@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments :: adminHead('咨询管理')}"></head>
+<body class="admin-body">
+
+<div class="admin-wrap">
+    <aside th:replace="~{layout/fragments :: adminSidebar('inquiries')}"></aside>
+
+    <main class="admin-main">
+        <div class="admin-bar">
+            <h1>咨询</h1>
+            <span class="admin-bar-note">前台「咨询」弹窗与联系页表单都会写到这里</span>
+        </div>
+
+        <div class="admin-content">
+            <div class="inquiry-list">
+                <div class="inquiry-card" th:each="inq : ${inquiries}"
+                     th:classappend="${!inq.handled} ? 'is-unhandled' : ''">
+                    <div class="inquiry-head">
+                        <span class="inquiry-name" th:text="${inq.name}">姓名</span>
+                        <span class="inquiry-prod" th:text="${inq.productName != null && !inq.productName.isEmpty() ? '咨询：' + inq.productName : '未关联产品'}">咨询：云舒沙发</span>
+                        <span class="inquiry-time" th:text="${inq.createdAtText}">时间</span>
+                        <span class="tag" th:classappend="${inq.handled} ? 'tag-on' : 'tag-off'"
+                              th:text="${inq.handled} ? '已处理' : '未处理'">未处理</span>
+                    </div>
+                    <dl class="inquiry-contact">
+                        <div th:if="${inq.phone != null}">
+                            <dt>电话</dt>
+                            <dd th:text="${inq.phone}"></dd>
+                        </div>
+                        <div th:if="${inq.email != null}">
+                            <dt>邮箱</dt>
+                            <dd th:text="${inq.email}"></dd>
+                        </div>
+                    </dl>
+                    <p class="inquiry-msg" th:text="${inq.message}">留言</p>
+                    <div class="inquiry-actions">
+                        <form th:action="@{/admin/inquiries/handle}" method="post" class="inline-form" th:unless="${inq.handled}">
+                            <input type="hidden" name="id" th:value="${inq.id}"/>
+                            <button type="submit" class="btn btn-ghost btn-sm">标记已处理</button>
+                        </form>
+                        <form th:action="@{/admin/inquiries/delete}" method="post" class="inline-form"
+                              onsubmit="return confirmDelete('确定删除这条咨询？')">
+                            <input type="hidden" name="id" th:value="${inq.id}"/>
+                            <button type="submit" class="link-danger">删除</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="empty" th:if="${#lists.isEmpty(inquiries)}">
+                    <p>还没有咨询记录。</p>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script th:src="@{/js/admin.js}"></script>
+</body>
+</html>

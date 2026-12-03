@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments :: adminHead('产品管理')}"></head>
+<body class="admin-body">
+
+<div class="admin-wrap">
+    <aside th:replace="~{layout/fragments :: adminSidebar('products')}"></aside>
+
+    <main class="admin-main">
+        <div class="admin-bar">
+            <h1>产品</h1>
+            <div class="admin-bar-actions">
+                <a class="btn btn-dark btn-sm" th:href="@{/admin/products/new}">新增产品</a>
+            </div>
+        </div>
+
+        <div class="admin-content">
+            <table class="admin-table">
+                <thead>
+                <tr>
+                    <th>封面</th>
+                    <th>名称</th>
+                    <th>分类</th>
+                    <th>价格</th>
+                    <th>精选</th>
+                    <th>排序</th>
+                    <th class="th-actions">操作</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="p : ${products}">
+                    <td class="td-thumb">
+                        <img th:src="${p.coverImage}" th:alt="${p.name}"/>
+                    </td>
+                    <td class="td-name" th:text="${p.name}">名称</td>
+                    <td th:text="${p.category != null ? p.category.name : '-'}">分类</td>
+                    <td class="td-price">
+                        <span class="price-symbol">¥</span><span th:text="${#numbers.formatInteger(p.price, 0, 'COMMA')}">6880</span>
+                    </td>
+                    <td>
+                        <span class="tag" th:classappend="${p.featured} ? 'tag-on' : 'tag-off'"
+                              th:text="${p.featured} ? '精选' : '普通'">普通</span>
+                    </td>
+                    <td th:text="${p.sortOrder}">0</td>
+                    <td class="td-actions">
+                        <a th:href="@{/admin/products/edit/{id}(id=${p.id})}">编辑</a>
+                        <form th:action="@{/admin/products/delete}" method="post" class="inline-form"
+                              onsubmit="return confirmDelete('确定删除这个产品？')">
+                            <input type="hidden" name="id" th:value="${p.id}"/>
+                            <button type="submit" class="link-danger">删除</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(products)}">
+                    <td colspan="7" class="td-empty">还没有产品，先新增一个。</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<script th:src="@{/js/admin.js}"></script>
+</body>
+</html>

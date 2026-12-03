@@ -1,0 +1,47 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    # 文件模式 H2：重启数据不丢；首次启动自动建库建表
+    url: jdbc:h2:file:./data/furnituredb-v2;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    # 数据初始化延后到 JPA 建表之后执行
+    defer-datasource-initialization: true
+    properties:
+      hibernate.format_sql: false
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  thymeleaf:
+    # 开发期关闭模板缓存，改模板即生效
+    cache: false
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 30MB
+  web:
+    resources:
+      static-locations: classpath:/static/,file:${app.upload-dir}
+
+app:
+  admin:
+    username: admin
+    password: admin123
+  # 上传目录，相对项目根目录（也映射为 /uploads/**）
+  upload-dir: src/main/resources/static/uploads
+
+logging:
+  level:
+    com.furniture: info

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments-en :: pageHeadEn('About')}"></head>
+<body>
+
+<header th:replace="~{layout/fragments-en :: headerEn('about')}"></header>
+
+<div class="page-banner"
+     th:style="'background-image: linear-gradient(180deg, rgba(43,33,24,0.35) 0%, rgba(43,33,24,0.72) 100%), url(' + ${settings['wallpaper_about']} + ');'">
+    <div class="wrap">
+        <h1>About</h1>
+        <p>A workshop, wood, and ten years</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="wrap story-grid story-grid-rev">
+        <div class="story-photo">
+            <img th:src="${settings['story_image_url'] != null && !settings['story_image_url'].isEmpty() ? settings['story_image_url'] : settings['wallpaper_about']}"
+                 alt="MORI workshop" loading="lazy"/>
+        </div>
+        <div class="story-copy">
+            <h2 class="section-title" th:text="${enStoryTitle}">Ten years, one chair</h2>
+            <p class="story-text" th:text="${enStory}">Story</p>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="wrap facts-grid">
+        <div class="fact">
+            <h3>Wood</h3>
+            <p>North American ash and black walnut, plus imported white oak. Every board is logged with species, age and drying batch.</p>
+        </div>
+        <div class="fact">
+            <h3>Method</h3>
+            <p>Joinery first, few nails. Dovetail drawers, triangulated legs, and three rounds of sanding and waxing at every seam.</p>
+        </div>
+        <div class="fact">
+            <h3>Warranty</h3>
+            <p>Structural cracking or loosening is repaired free for three years. After that, bring it back to the workshop and pay only for labour.</p>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{layout/fragments-en :: footerEn}"></footer>
+
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

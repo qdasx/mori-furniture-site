@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments-en :: pageHeadEn('Product')}"></head>
+<body>
+
+<header th:replace="~{layout/fragments-en :: headerEn('products')}"></header>
+
+<div th:replace="~{layout/fragments-en :: inquiryModalEn}"></div>
+
+<div class="wrap detail-layout">
+    <div class="detail-left">
+        <img class="detail-photo" th:src="${product.coverImage}" th:alt="${enName[product.name] ?: product.name}"/>
+    </div>
+
+    <div class="detail-right">
+        <p class="crumb">
+            <a th:href="@{/products}">All Products</a> /
+            <span th:text="${product.category != null ? (enCategory[product.category.name] ?: product.category.name) : 'Uncategorised'}">Sofa</span>
+        </p>
+        <h1 class="detail-name" th:text="${enName[product.name] ?: product.name}">Product</h1>
+        <p class="detail-price">
+            <span class="price-symbol">$</span><span
+                th:text="${#numbers.formatInteger(T(java.lang.Math).round(product.price.doubleValue() / 7.2), 0, 'COMMA')}">956</span>
+        </p>
+
+        <dl class="detail-spec">
+            <div>
+                <dt>Material</dt>
+                <dd th:text="${enMaterial[product.material] ?: product.material}">Material</dd>
+            </div>
+            <div>
+                <dt>Dimensions</dt>
+                <dd th:text="${product.dimension}">Dimensions</dd>
+            </div>
+        </dl>
+
+        <p class="detail-desc" th:text="${enDesc[product.name] ?: product.description}">Description</p>
+
+        <div class="detail-actions">
+            <button type="button" class="btn btn-dark" onclick="openModal('inquiryModal')">Enquire about this piece</button>
+            <a class="text-link" th:href="@{/contact}">Other questions? Write to us</a>
+        </div>
+
+        <p class="detail-note">In stock ships in 3–5 days · 6-week returns · Large pieces delivered upstairs</p>
+    </div>
+</div>
+
+<section class="section section-alt" th:if="${!#lists.isEmpty(related)}">
+    <div class="wrap">
+        <div class="section-head">
+            <h2 class="section-title">You may also like</h2>
+        </div>
+        <div class="product-grid grid-4">
+            <a class="product-card" th:each="p : ${related}" th:href="@{/product/{id}(id=${p.id})}">
+                <span class="product-photo">
+                    <img th:src="${p.coverImage}" th:alt="${enName[p.name] ?: p.name}" loading="lazy"/>
+                </span>
+                <span class="product-info">
+                    <span class="product-name" th:text="${enName[p.name] ?: p.name}">Product</span>
+                    <span class="product-price">
+                        <span class="price-symbol">$</span><span
+                            th:text="${#numbers.formatInteger(T(java.lang.Math).round(p.price.doubleValue() / 7.2), 0, 'COMMA')}">956</span>
+                    </span>
+                </span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{layout/fragments-en :: footerEn}"></footer>
+
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

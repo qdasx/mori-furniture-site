@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments-en :: pageHeadHomeEn('Crafted for life. Designed for you.')}"></head>
+<body class="home-v2">
+
+<div class="mori-loader" id="moriLoader" aria-hidden="true">
+    <div class="mori-loader-inner">
+        <span class="mori-loader-brand">MORI</span>
+        <span class="mori-loader-sub">Crafted for life</span>
+        <span class="mori-loader-line"><i></i></span>
+        <span class="mori-loader-meta"><span>Loading the experience</span><span data-count>000</span></span>
+    </div>
+</div>
+<div class="v2-progress" aria-hidden="true"><i></i></div>
+
+<header th:replace="~{layout/fragments-en :: headerEn('home')}"></header>
+
+<section class="v2-hero">
+    <div class="v2-hero-bg-wrap">
+        <div class="v2-hero-bg" th:style="'background-image: url(' + @{/images/v2/hero.jpg} + ');'"></div>
+    </div>
+    <div class="v2-wrap v2-hero-inner">
+        <span class="v2-hero-eyebrow">New collection · 2026</span>
+        <h1 class="v2-hero-title" data-split>
+            <span class="v2-line">Crafted</span>
+            <span class="v2-line">for life.</span>
+            <span class="v2-line">Designed</span>
+            <span class="v2-line">for you.</span>
+        </h1>
+        <p class="v2-hero-lead">Timeless furniture and<br/>home objects, made with<br/>care and natural materials.</p>
+        <a class="v2-btn v2-hero-cta" th:href="@{/products}">Shop the collection</a>
+    </div>
+    <div class="v2-scroll-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+</section>
+
+<div class="v2-marquee" aria-hidden="true">
+    <div class="v2-marquee-track">
+        <div class="v2-marquee-group">
+            <span>Handcrafted in Ningbo</span><em>01</em>
+            <span>Solid oak &amp; walnut</span><em>02</em>
+            <span>Natural materials</span><em>03</em>
+            <span>Made to last</span><em>04</em>
+            <span>Designed for living</span><em>05</em>
+        </div>
+        <div class="v2-marquee-group">
+            <span>Handcrafted in Ningbo</span><em>01</em>
+            <span>Solid oak &amp; walnut</span><em>02</em>
+            <span>Natural materials</span><em>03</em>
+            <span>Made to last</span><em>04</em>
+            <span>Designed for living</span><em>05</em>
+        </div>
+    </div>
+</div>
+
+<section class="v2-section">
+    <div class="v2-wrap">
+        <h2 class="v2-h2" data-reveal>Explore Our Collections</h2>
+        <div class="v2-cats">
+            <a class="v2-cat" data-reveal th:each="cat, iter : ${categories}" th:if="${iter.index < 4}"
+               th:href="@{/category/{slug}(slug=${cat.slug})}">
+                <span class="v2-cat-photo">
+                    <img th:src="${cat.coverImage}" th:alt="${enCategory[cat.name] ?: cat.name}" loading="lazy" decoding="async"/>
+                </span>
+                <span class="v2-cat-name" th:text="${#strings.capitalize(cat.slug)}">Sofa</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="v2-section">
+    <div class="v2-wrap v2-split">
+        <div class="v2-split-copy">
+            <h2 class="v2-h2" data-reveal>Timeless design.<br/>Honest materials.</h2>
+            <p class="v2-body" data-reveal>We believe that beautiful design starts with honest materials and thoughtful craftsmanship.</p>
+            <a class="v2-link" data-reveal th:href="@{/about}">Our philosophy <span>&#8594;</span></a>
+        </div>
+        <div class="v2-split-media" data-parallax="0.11">
+            <img th:src="@{/images/v2/dining.jpg}" alt="MORI dining collection" width="1200" height="675" loading="lazy" decoding="async"/>
+        </div>
+    </div>
+</section>
+
+<section class="v2-showcase">
+    <div class="v2-wrap">
+        <div class="v2-showcase-panel">
+            <div class="v2-showcase-copy">
+                <span class="v2-eyebrow" data-reveal>Interactive · 3D</span>
+                <h2 class="v2-h2 v2-h2-xl" data-reveal>Meet the Noma.<br/>Turn it around.</h2>
+                <p class="v2-body" data-reveal>Drag to explore every angle. Switch the fabric and wood to make it yours — then picture it in your space.</p>
+                <div class="v2-swatches" data-reveal>
+                    <div class="v2-swatch-group">
+                        <span class="v2-swatch-label">Fabric</span>
+                        <button type="button" class="v2-swatch is-active" data-fabric="#e8e0d2" style="--c:#e8e0d2" aria-label="Sand fabric"></button>
+                        <button type="button" class="v2-swatch" data-fabric="#8a9179" style="--c:#8a9179" aria-label="Olive fabric"></button>
+                        <button type="button" class="v2-swatch" data-fabric="#4a4a4a" style="--c:#4a4a4a" aria-label="Charcoal fabric"></button>
+                    </div>
+                    <div class="v2-swatch-group">
+                        <span class="v2-swatch-label">Wood</span>
+                        <button type="button" class="v2-swatch is-active" data-wood="#a9744f" style="--c:#a9744f" aria-label="Oak wood"></button>
+                        <button type="button" class="v2-swatch" data-wood="#5b3a28" style="--c:#5b3a28" aria-label="Walnut wood"></button>
+                        <button type="button" class="v2-swatch" data-wood="#2e2b28" style="--c:#2e2b28" aria-label="Black wood"></button>
+                    </div>
+                </div>
+                <button type="button" class="v2-btn v2-showcase-cta" id="nomaEnquire" data-reveal>
+                    Enquire about this configuration
+                </button>
+                <div class="v2-drag-hint" data-reveal>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M8 12h8"/>
+                        <path d="m5 9 3-3 3 3"/>
+                        <path d="m5 15 3 3 3-3"/>
+                        <path d="m19 9-3-3-3 3"/>
+                        <path d="m19 15-3 3-3-3"/>
+                    </svg>
+                    Drag to rotate · Move to tilt
+                </div>
+            </div>
+            <div class="v2-showcase-stage" id="chairStage" data-reveal data-cursor
+                 th:attr="data-three-src=@{/js/vendor/three.min.js(v=20261202)}">
+                <img class="v2-stage-fallback" th:src="@{/images/v2/chair.jpg}" alt="Noma lounge chair" width="800" height="1067" decoding="async"/>
+                <canvas id="chair3d" aria-label="Interactive 3D model of the Noma lounge chair"></canvas>
+                <span class="v2-stage-badge">Noma · Lounge Chair</span>
+                <span class="v2-stage-price">$1,280</span>
+                <span class="v2-stage-hint">Drag to rotate</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="v2-section">
+    <div class="v2-wrap v2-split">
+        <div class="v2-split-copy">
+            <h2 class="v2-h2" data-reveal>Thoughtful details,<br/>made to last.</h2>
+            <p class="v2-body" data-reveal>We believe that beautiful design starts with honest materials and thoughtful craftsmanship.</p>
+            <a class="v2-link" data-reveal th:href="@{/about}">Discover more <span>&#8594;</span></a>
+        </div>
+        <div class="v2-detail-grid" data-reveal>
+            <img class="v2-detail-tall" th:src="@{/images/v2/chair.jpg}" alt="Solid wood armchair" width="800" height="1067" loading="lazy" decoding="async"/>
+            <img th:src="@{/images/v2/detail-1.jpg}" alt="Joinery detail" width="1000" height="563" loading="lazy" decoding="async"/>
+            <img th:src="@{/images/v2/detail-2.jpg}" alt="Wood grain detail" width="1000" height="563" loading="lazy" decoding="async"/>
+        </div>
+    </div>
+</section>
+
+<section class="v2-section">
+    <div class="v2-wrap v2-split v2-split-flip">
+        <div class="v2-split-media" data-parallax="0.1">
+            <img th:src="@{/images/v2/bedroom.jpg}" alt="MORI bedroom collection" width="1200" height="675" loading="lazy" decoding="async"/>
+        </div>
+        <div class="v2-split-copy">
+            <h2 class="v2-h2" data-reveal>Inspired by nature.<br/>Made for living.</h2>
+            <p class="v2-body" data-reveal>Our designs bring the calm and beauty of nature into your everyday life.</p>
+            <a class="v2-link" data-reveal th:href="@{/about}">Read our story <span>&#8594;</span></a>
+        </div>
+    </div>
+</section>
+
+<section class="v2-section">
+    <div class="v2-wrap">
+        <div class="v2-head-row">
+            <h2 class="v2-h2" data-reveal>Bestsellers</h2>
+            <a class="v2-link" data-reveal th:href="@{/products}">View all products <span>&#8594;</span></a>
+        </div>
+        <div class="v2-bestsellers">
+            <a class="v2-product" data-reveal th:each="p, iter : ${featured}" th:if="${iter.index < 6}"
+               th:href="@{/product/{id}(id=${p.id})}">
+                <span class="v2-product-photo">
+                    <img th:src="${p.coverImage}" th:alt="${enName[p.name] ?: p.name}" loading="lazy" decoding="async"/>
+                </span>
+                <span class="v2-product-name" th:text="${enName[p.name] ?: p.name}">Product</span>
+                <span class="v2-product-price">
+                    <span th:text="${settings['currency_symbol'] ?: '$'}">$</span><span
+                        th:text="${#numbers.formatInteger(T(java.lang.Math).round(p.price.doubleValue() / T(java.lang.Double).parseDouble(settings['currency_rate'] ?: '7.2')), 0, 'COMMA')}">0</span>
+                </span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="v2-inspire" th:style="'background-image: url(' + @{/images/v2/banner.jpg} + ');'">
+    <div class="v2-wrap">
+        <div class="v2-inspire-panel">
+            <h2 class="v2-h2 v2-h2-xl" data-reveal>Stay inspired</h2>
+            <p class="v2-body" data-reveal>Get in touch and be the first to discover new collections, stories, and inspiration.</p>
+            <a class="v2-btn" data-reveal th:href="@{/contact}">Contact us</a>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{layout/fragments-en :: footerEn}"></footer>
+<div th:replace="~{layout/fragments-en :: floatConsultEn}"></div>
+
+<div class="modal-mask" id="nomaModal" hidden>
+    <div class="modal-card">
+        <button type="button" class="modal-close" onclick="closeModal('nomaModal')" aria-label="Close">&times;</button>
+        <h3 class="modal-title">Enquire about the Noma</h3>
+        <p class="modal-sub">Leave your details and the workshop will reply within one business day.</p>
+        <p class="noma-config" id="nomaConfig">Sand fabric · Oak wood</p>
+        <form th:action="@{/inquiry}" method="post">
+            <input type="hidden" name="back" value="/"/>
+            <input type="hidden" name="productName" value="Noma Lounge Chair"/>
+            <label>
+                <span>Name</span>
+                <input type="text" name="name" required maxlength="32" placeholder="Your name"/>
+            </label>
+            <label>
+                <span>Phone</span>
+                <input type="tel" name="phone" maxlength="20" placeholder="With country code"/>
+            </label>
+            <label>
+                <span>Email</span>
+                <input type="email" name="email" maxlength="64" placeholder="Optional"/>
+            </label>
+            <label>
+                <span>Details</span>
+                <textarea id="nomaMessage" name="message" rows="3" maxlength="600"
+                          placeholder="Size, finish, delivery timing...">Configuration: Sand fabric · Oak wood</textarea>
+            </label>
+            <button type="submit" class="btn btn-dark">Send enquiry</button>
+        </form>
+    </div>
+</div>
+
+<button type="button" class="v2-to-top" id="v2ToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5"/>
+        <path d="m5 12 7-7 7 7"/>
+    </svg>
+</button>
+
+<script th:src="@{/js/main.js(v=20261202)}"></script>
+<script th:src="@{/js/home-immersive.js(v=20261202)}"></script>
+<script>
+    setTimeout(function () {
+        if (!window.__moriImmersive) {
+            document.documentElement.classList.add("is-ready");
+            document.querySelectorAll("[data-reveal]").forEach(function (el) {
+                el.classList.add("is-in");
+            });
+            var loader = document.getElementById("moriLoader");
+            if (loader && loader.parentNode) {
+                loader.parentNode.removeChild(loader);
+            }
+        }
+    }, 3000);
+</script>
+</body>
+</html>

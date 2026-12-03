@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments :: adminHead('轮播图管理')}"></head>
+<body class="admin-body">
+
+<div class="admin-wrap">
+    <aside th:replace="~{layout/fragments :: adminSidebar('banners')}"></aside>
+
+    <main class="admin-main">
+        <div class="admin-bar">
+            <h1 th:text="${banner != null ? '编辑轮播图' : '新增轮播图'}">新增轮播图</h1>
+        </div>
+
+        <div class="admin-content">
+            <form class="admin-form" th:action="@{/admin/banners/save}" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="id" th:value="${banner != null ? banner.id : ''}"/>
+
+                <div class="form-row form-row-2">
+                    <label>
+                        <span>标题</span>
+                        <input type="text" name="title" maxlength="64" th:value="${banner != null ? banner.title : ''}" placeholder="云舒沙发 · 春夏新色"/>
+                    </label>
+                    <label>
+                        <span>副标题</span>
+                        <input type="text" name="subtitle" maxlength="128" th:value="${banner != null ? banner.subtitle : ''}" placeholder="现货可发"/>
+                    </label>
+                </div>
+
+                <div class="form-row form-row-2">
+                    <label>
+                        <span>跳转链接</span>
+                        <input type="text" name="linkUrl" maxlength="255" th:value="${banner != null ? banner.linkUrl : ''}" placeholder="/product/1"/>
+                    </label>
+                    <label>
+                        <span>排序</span>
+                        <input type="number" name="sortOrder" th:value="${banner != null ? banner.sortOrder : 0}"/>
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <span class="label-only">图片</span>
+                    <div class="upload-box">
+                        <div class="upload-preview preview-side">
+                            <img id="bannerPreview"
+                                 th:src="${banner != null && banner.imageUrl != null ? banner.imageUrl : ''}"
+                                 alt="轮播图预览"/>
+                            <span class="upload-placeholder" th:unless="${banner != null && banner.imageUrl != null}">暂无图片</span>
+                        </div>
+                        <div class="upload-fields">
+                            <label class="file-pick">
+                                上传图片
+                                <input type="file" name="imageFile" accept="image/*" onchange="previewFile(this, 'bannerPreview')"/>
+                            </label>
+                            <span class="upload-sep">或</span>
+                            <input class="text-input-inline" type="text" name="imageUrl"
+                                   th:value="${banner != null ? banner.imageUrl : ''}"
+                                   placeholder="粘贴图片 URL，建议 16:6 横图"
+                                   oninput="previewUrl(this, 'bannerPreview')"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label class="check-line">
+                        <input type="checkbox" name="active" value="true"
+                               th:checked="${banner == null || banner.active}"/>
+                        <span>在首页展示</span>
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-dark" th:text="${banner != null ? '保存修改' : '新增'}">保存</button>
+                    <a class="btn btn-ghost" th:if="${banner != null}" th:href="@{/admin/banners}">取消编辑</a>
+                </div>
+            </form>
+
+            <div class="admin-divider"></div>
+
+            <table class="admin-table">
+                <thead>
+                <tr>
+                    <th>图片</th>
+                    <th>标题</th>
+                    <th>副标题</th>
+                    <th>排序</th>
+                    <th>展示</th>
+                    <th class="th-actions">操作</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="b : ${banners}">
+                    <td class="td-thumb td-thumb-wide">
+                        <img th:src="${b.imageUrl}" th:alt="${b.title}"/>
+                    </td>
+                    <td class="td-name" th:text="${b.title}">标题</td>
+                    <td th:text="${b.subtitle}">副标题</td>
+                    <td th:text="${b.sortOrder}">1</td>
+                    <td>
+                        <span class="tag" th:classappend="${b.active} ? 'tag-on' : 'tag-off'"
+                              th:text="${b.active} ? '显示' : '隐藏'">显示</span>
+                    </td>
+                    <td class="td-actions">
+                        <a th:href="@{/admin/banners(id=${b.id})}">编辑</a>
+                        <form th:action="@{/admin/banners/delete}" method="post" class="inline-form"
+                              onsubmit="return confirmDelete('确定删除这张轮播图？')">
+                            <input type="hidden" name="id" th:value="${b.id}"/>
+                            <button type="submit" class="link-danger">删除</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(banners)}">
+                    <td colspan="6" class="td-empty">还没有轮播图。</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<script th:src="@{/js/admin.js}"></script>
+</body>
+</html>

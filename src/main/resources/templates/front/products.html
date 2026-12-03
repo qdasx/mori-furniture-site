@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments-en :: pageHeadEn('All Products')}"></head>
+<body>
+
+<header th:replace="~{layout/fragments-en :: headerEn('products')}"></header>
+
+<div class="page-banner"
+     th:style="'background-image: linear-gradient(180deg, rgba(43,33,24,0.35) 0%, rgba(43,33,24,0.72) 100%), url(' + ${settings['wallpaper_products']} + ');'">
+    <div class="wrap">
+        <h1>All Products</h1>
+        <p>Made in our own workshop. Returns accepted within six weeks.</p>
+    </div>
+</div>
+
+<div class="wrap layout-grid">
+    <aside class="filter-col">
+        <h3 class="filter-title">Categories</h3>
+        <ul class="filter-list">
+            <li>
+                <a th:href="@{/products}" th:classappend="${currentCategory == ''} ? 'is-active'">All</a>
+            </li>
+            <li th:each="cat : ${categories}">
+                <a th:href="@{/products(category=${cat.slug}, sort=${sort})}"
+                   th:classappend="${currentCategory == cat.slug} ? 'is-active'"
+                   th:text="${enCategory[cat.name] ?: cat.name}">Sofa</a>
+            </li>
+        </ul>
+    </aside>
+
+    <div class="products-col">
+        <div class="toolbar">
+            <span class="toolbar-count"
+                  th:text="${#lists.isEmpty(products)} ? '0 items' : ${#lists.size(products)} + ' items'">9 items</span>
+            <label class="toolbar-sort">
+                <span>Sort</span>
+                <select id="sortSelect" onchange="applySort()">
+                    <option value="default" th:selected="${sort == 'default'}">Featured</option>
+                    <option value="price_asc" th:selected="${sort == 'price_asc'}">Price: low to high</option>
+                    <option value="price_desc" th:selected="${sort == 'price_desc'}">Price: high to low</option>
+                    <option value="newest" th:selected="${sort == 'newest'}">Newest</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="product-grid" th:if="${!#lists.isEmpty(products)}">
+            <a class="product-card" th:each="p : ${products}" th:href="@{/product/{id}(id=${p.id})}">
+                <span class="product-photo">
+                    <img th:src="${p.coverImage}" th:alt="${enName[p.name] ?: p.name}" loading="lazy"/>
+                </span>
+                <span class="product-info">
+                    <span class="product-name" th:text="${enName[p.name] ?: p.name}">Product</span>
+                    <span class="product-meta" th:text="${enMaterial[p.material] ?: p.material}">Material</span>
+                    <span class="product-price">
+                        <span class="price-symbol">$</span><span
+                            th:text="${#numbers.formatInteger(T(java.lang.Math).round(p.price.doubleValue() / 7.2), 0, 'COMMA')}">956</span>
+                    </span>
+                </span>
+            </a>
+        </div>
+
+        <div class="empty" th:if="${#lists.isEmpty(products)}">
+            <p>Nothing here just now.</p>
+            <a class="text-link" th:href="@{/products}">View all products →</a>
+        </div>
+
+        <nav class="pager" th:if="${totalPages > 1}">
+            <a th:classappend="${p == currentPage} ? 'is-current'"
+               th:each="p : ${#numbers.sequence(0, totalPages - 1)}"
+               th:href="@{/products(category=${currentCategory}, sort=${sort}, page=${p})}"
+               th:text="${p + 1}">1</a>
+        </nav>
+    </div>
+</div>
+
+<footer th:replace="~{layout/fragments-en :: footerEn}"></footer>
+
+<script th:src="@{/js/main.js}"></script>
+<script>
+    function applySort() {
+        var s = document.getElementById('sortSelect').value;
+        var params = new URLSearchParams();
+        var cat = /*[[${currentCategory}]]*/ '';
+        if (cat) params.set('category', cat);
+        params.set('sort', s);
+        window.location = '/products?' + params.toString();
+    }
+</script>
+</body>
+</html>

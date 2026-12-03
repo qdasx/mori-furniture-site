@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments :: adminHead('仪表盘')}"></head>
+<body class="admin-body">
+
+<div class="admin-wrap">
+    <aside th:replace="~{layout/fragments :: adminSidebar('dashboard')}"></aside>
+
+    <main class="admin-main">
+        <div class="admin-bar">
+            <h1>仪表盘</h1>
+            <span class="admin-bar-note">今天也很安静</span>
+        </div>
+
+        <div class="admin-content">
+            <div class="stat-grid">
+                <a class="stat-card" th:href="@{/admin/products}">
+                    <span class="stat-num" th:text="${productCount}">12</span>
+                    <span class="stat-label">在售产品</span>
+                </a>
+                <a class="stat-card" th:href="@{/admin/categories}">
+                    <span class="stat-num" th:text="${categoryCount}">5</span>
+                    <span class="stat-label">产品分类</span>
+                </a>
+                <a class="stat-card" th:href="@{/admin/inquiries}">
+                    <span class="stat-num" th:text="${inquiryCount}">0</span>
+                    <span class="stat-label">累计咨询</span>
+                </a>
+                <a class="stat-card stat-card-warn" th:href="@{/admin/inquiries}" th:if="${unhandledCount > 0}">
+                    <span class="stat-num" th:text="${unhandledCount}">0</span>
+                    <span class="stat-label">未处理咨询</span>
+                </a>
+            </div>
+
+            <div class="admin-panel">
+                <h2>快速开始</h2>
+                <ul class="quick-list">
+                    <li><a th:href="@{/admin/settings}">先看一眼网站设置和首页壁纸</a></li>
+                    <li><a th:href="@{/admin/products}">管理产品与精选</a></li>
+                    <li><a th:href="@{/admin/banners}">换首页轮播图</a></li>
+                </ul>
+            </div>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

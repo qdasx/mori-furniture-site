@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments-en :: pageHeadEn('Collections')}"></head>
+<body>
+
+<header th:replace="~{layout/fragments-en :: headerEn('category')}"></header>
+
+<div class="page-banner page-banner-short" th:if="${showAll or !#lists.isEmpty(products)}"
+     th:style="'background-image: linear-gradient(180deg, rgba(43,33,24,0.35) 0%, rgba(43,33,24,0.72) 100%), url(' + ${settings['wallpaper_products']} + ');'">
+    <div class="wrap">
+        <h1 th:text="${showAll ? 'Collections' : (category != null ? (enCategory[category.name] ?: category.name) : 'Collections')}">Collections</h1>
+        <p th:text="${showAll ? 'Five families, each with its place in the home.' : (category != null ? 'Everything in ' + (enCategory[category.name] ?: category.name) : '')}">Subtitle</p>
+    </div>
+</div>
+
+<section class="section" th:if="${showAll}">
+    <div class="wrap">
+        <div class="cat-grid cat-grid-large">
+            <a class="cat-item" th:each="cat : ${categories}" th:href="@{/category/{slug}(slug=${cat.slug})}">
+                <span class="cat-photo">
+                    <img th:src="${cat.coverImage}" th:alt="${enCategory[cat.name] ?: cat.name}" loading="lazy"/>
+                </span>
+                <span class="cat-caption">
+                    <span class="cat-name" th:text="${enCategory[cat.name] ?: cat.name}">Sofa</span>
+                    <span class="cat-arrow">→</span>
+                </span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section" th:unless="${showAll}">
+    <div class="wrap">
+        <div class="toolbar" th:if="${!#lists.isEmpty(products)}">
+            <span class="toolbar-count"
+                  th:text="${#lists.isEmpty(products)} ? '0 items' : ${#lists.size(products)} + ' items'">9 items</span>
+        </div>
+
+        <div class="product-grid" th:if="${!#lists.isEmpty(products)}">
+            <a class="product-card" th:each="p : ${products}" th:href="@{/product/{id}(id=${p.id})}">
+                <span class="product-photo">
+                    <img th:src="${p.coverImage}" th:alt="${enName[p.name] ?: p.name}" loading="lazy"/>
+                </span>
+                <span class="product-info">
+                    <span class="product-name" th:text="${enName[p.name] ?: p.name}">Product</span>
+                    <span class="product-meta" th:text="${enMaterial[p.material] ?: p.material}">Material</span>
+                    <span class="product-price">
+                        <span class="price-symbol">$</span><span
+                            th:text="${#numbers.formatInteger(T(java.lang.Math).round(p.price.doubleValue() / 7.2), 0, 'COMMA')}">956</span>
+                    </span>
+                </span>
+            </a>
+        </div>
+
+        <div class="cl-landing" th:if="${#lists.isEmpty(products)}"
+             th:with="acc=${category.slug == 'accessories'}">
+
+            <section class="cl-hero">
+                <div>
+                    <p class="cl-label" th:text="${acc} ? 'MORI · ACCESSORIES' : 'MORI · LIGHTING'">MORI</p>
+                    <h1 class="cl-title" th:text="${enCategory[category.name] ?: category.name}">Collection</h1>
+                    <p class="cl-lead"
+                       th:text="${acc} ? 'Small objects that finish a room, made from the same honest materials as our furniture.' : 'Warm, quiet light for the rooms you use most, in forms that stay out of the way.'">Lead</p>
+                    <a class="cl-btn" th:href="@{/contact}">Enquire about the collection</a>
+                </div>
+                <div class="cl-hero-media">
+                    <img th:src="${acc} ? @{/images/v2/banner.jpg} : @{/images/v2/dining.jpg}" alt="MORI collection"/>
+                </div>
+            </section>
+
+            <section class="cl-block">
+                <div class="cl-media">
+                    <img th:src="${acc} ? @{/images/v2/bedroom.jpg} : @{/images/v2/banner.jpg}" alt="MORI interior"/>
+                </div>
+                <div>
+                    <p class="cl-label">VERSATILE &amp; TIMELESS</p>
+                    <h2 class="cl-h2"
+                        th:text="${acc} ? 'Made to Be Handled' : 'Designed to Fit Every Space'">Heading</h2>
+                    <p class="cl-lead"
+                       th:text="${acc} ? 'Linen, stoneware and glass chosen to sit comfortably beside wood. Every piece is meant to be used, washed and lived with.' : 'A pendant over the table, a low lamp beside a chair, wall light where the ceiling is low — small decisions that change how a room feels.'">Body</p>
+                    <a class="cl-link" th:href="@{/contact}">Ask about materials <span>&#8594;</span></a>
+                </div>
+            </section>
+
+            <section class="cl-cards">
+                <p class="cl-label">EXPLORE THE COLLECTION</p>
+                <h2 class="cl-h2"
+                    th:text="${acc} ? 'Find the Right Accessories for You' : 'Find the Right Lighting for You'">Heading</h2>
+                <div class="cl-card-grid">
+                    <a class="cl-card" th:href="@{/contact}">
+                        <img th:src="${acc} ? @{/images/v2/bedroom.jpg} : @{/images/cat/lighting.jpg}" alt=""/>
+                        <span class="cl-card-name" th:text="${acc} ? 'Cushions &amp; Throws' : 'Pendants'">Name</span>
+                        <span class="cl-card-link">Enquire &#8594;</span>
+                    </a>
+                    <a class="cl-card" th:href="@{/contact}">
+                        <img th:src="${acc} ? @{/images/cat/accessories.jpg} : @{/images/v2/bedroom.jpg}" alt=""/>
+                        <span class="cl-card-name" th:text="${acc} ? 'Vases &amp; Bowls' : 'Table Lamps'">Name</span>
+                        <span class="cl-card-link">Enquire &#8594;</span>
+                    </a>
+                    <a class="cl-card" th:href="@{/contact}">
+                        <img th:src="${acc} ? @{/images/v2/detail-2.jpg} : @{/images/v2/banner.jpg}" alt=""/>
+                        <span class="cl-card-name" th:text="${acc} ? 'Tabletop Objects' : 'Floor Lamps'">Name</span>
+                        <span class="cl-card-link">Enquire &#8594;</span>
+                    </a>
+                    <a class="cl-card" th:href="@{/contact}">
+                        <img th:src="${acc} ? @{/images/v2/dining.jpg} : @{/images/v2/detail-1.jpg}" alt=""/>
+                        <span class="cl-card-name" th:text="${acc} ? 'Mirrors &amp; Frames' : 'Wall Lights'">Name</span>
+                        <span class="cl-card-link">Enquire &#8594;</span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="cl-block cl-block-flip">
+                <div class="cl-panel">
+                    <p class="cl-label">QUALITY THAT LASTS</p>
+                    <h2 class="cl-h2"
+                        th:text="${acc} ? 'Made with the Same Care as Our Furniture' : 'Built with Care, Made to Last'">Heading</h2>
+                    <p class="cl-lead"
+                       th:text="${acc} ? 'We keep the material palette small on purpose: linen, stoneware, oak and glass, chosen so everything works together.' : 'Brass, oak and hand-blown glass, wired to be repairable rather than replaced.'">Body</p>
+                    <a class="cl-link" th:href="@{/about}">Learn about our materials <span>&#8594;</span></a>
+                </div>
+                <div class="cl-media">
+                    <img th:src="${acc} ? @{/images/cat/accessories.jpg} : @{/images/v2/chair.jpg}" alt=""/>
+                </div>
+            </section>
+
+            <section class="cl-block">
+                <div>
+                    <p class="cl-label">GET INSPIRED</p>
+                    <h2 class="cl-h2"
+                        th:text="${acc} ? 'See Accessories in Real Life' : 'See Lighting in Real Life'">Heading</h2>
+                    <a class="cl-link" th:href="@{/contact}">Visit the showroom <span>&#8594;</span></a>
+                </div>
+                <div class="cl-media-grid">
+                    <img th:src="@{/images/v2/detail-1.jpg}" alt=""/>
+                    <img th:src="@{/images/v2/detail-2.jpg}" alt=""/>
+                    <img th:src="@{/images/v2/dining.jpg}" alt=""/>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" th:if="${totalPages > 1}">
+            <a th:classappend="${p == currentPage} ? 'is-current'"
+               th:each="p : ${#numbers.sequence(0, totalPages - 1)}"
+               th:href="@{/category/{slug}(slug=${category.slug}, page=${p})}"
+               th:text="${p + 1}">1</a>
+        </nav>
+    </div>
+</section>
+
+<footer th:replace="~{layout/fragments-en :: footerEn}"></footer>
+
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

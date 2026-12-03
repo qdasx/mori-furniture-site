@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments :: adminHead('编辑产品')}"></head>
+<body class="admin-body">
+
+<div class="admin-wrap">
+    <aside th:replace="~{layout/fragments :: adminSidebar('products')}"></aside>
+
+    <main class="admin-main">
+        <div class="admin-bar">
+            <h1 th:text="${product != null and product.id != null ? '编辑产品' : '新增产品'}">编辑产品</h1>
+            <a class="text-link" th:href="@{/admin/products}">← 返回列表</a>
+        </div>
+
+        <div class="admin-content">
+            <form class="admin-form" th:action="@{/admin/products/save}" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="id" th:value="${product != null ? product.id : ''}"/>
+
+                <div class="form-row">
+                    <label>
+                        <span>名称</span>
+                        <input type="text" name="name" required maxlength="128"
+                               th:value="${product != null ? product.name : ''}"
+                               placeholder="如：云舒三人布艺沙发"/>
+                    </label>
+                </div>
+
+                <div class="form-row form-row-2">
+                    <label>
+                        <span>分类</span>
+                        <select name="categoryId" required>
+                            <option value="" th:if="${product == null or product.category == null}" selected>请选择分类</option>
+                            <option th:each="cat : ${categories}"
+                                    th:value="${cat.id}"
+                                    th:selected="${product != null and product.category != null and product.category.id == cat.id}"
+                                    th:text="${cat.name}">沙发</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>价格（元）</span>
+                        <input type="number" name="price" step="0.01" min="0" required
+                               th:value="${product != null and product.price != null ? #numbers.formatDecimal(product.price, 0, 2) : ''}"
+                               placeholder="6880"/>
+                    </label>
+                </div>
+
+                <div class="form-row form-row-2">
+                    <label>
+                        <span>材质</span>
+                        <input type="text" name="material" maxlength="128"
+                               th:value="${product != null ? product.material : ''}"
+                               placeholder="白蜡木 · 原木色 · 三年质保"/>
+                    </label>
+                    <label>
+                        <span>尺寸</span>
+                        <input type="text" name="dimension" maxlength="128"
+                               th:value="${product != null ? product.dimension : ''}"
+                               placeholder="2200 × 950 × 780 mm"/>
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <label>
+                        <span>描述</span>
+                        <textarea name="description" rows="4" maxlength="2000"
+                                  th:text="${product != null ? product.description : ''}"
+                                  placeholder="一两句实话就好，比如坐感、木种、发货周期。"></textarea>
+                    </label>
+                </div>
+
+                <div class="form-row form-row-2">
+                    <label>
+                        <span>排序（越小越靠前）</span>
+                        <input type="number" name="sortOrder"
+                               th:value="${product != null and product.sortOrder != null ? product.sortOrder : 0}"/>
+                    </label>
+                    <label class="check-line">
+                        <input type="checkbox" name="featured" value="true"
+                               th:checked="${product != null and product.featured}"/>
+                        <span>在首页「本期精选」展示</span>
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <span class="label-only">封面图</span>
+                    <div class="upload-box">
+                        <div class="upload-preview">
+                            <img id="coverPreview"
+                                 th:src="${product != null and product.coverImage != null and !product.coverImage.isEmpty() ? product.coverImage : ''}"
+                                 th:attr="data-empty=${product == null or product.coverImage == null or product.coverImage.isEmpty()}"
+                                 alt="封面预览"/>
+                            <span class="upload-placeholder"
+                                  th:if="${product == null or product.coverImage == null or product.coverImage.isEmpty()}">暂无图片</span>
+                        </div>
+                        <div class="upload-fields">
+                            <label class="file-pick">
+                                上传图片
+                                <input type="file" name="coverFile" accept="image/*" onchange="previewFile(this, 'coverPreview')"/>
+                            </label>
+                            <span class="upload-sep">或</span>
+                            <input class="text-input-inline" type="text" name="coverImage" id="coverImageUrl"
+                                   th:value="${product != null ? product.coverImage : ''}"
+                                   placeholder="粘贴图片 URL"
+                                   oninput="previewUrl(this, 'coverPreview')"/>
+                            <p class="form-hint">上传的图片会存到 static/uploads/，URL 填外链也支持。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a class="btn btn-ghost" th:href="@{/admin/products}">取消</a>
+                    <button type="submit" class="btn btn-dark">保存</button>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+
+<script th:src="@{/js/admin.js}"></script>
+</body>
+</html>

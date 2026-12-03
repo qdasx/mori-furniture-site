@@ -1,0 +1,27 @@
+# Maven
+target/
+
+# Local H2 database
+data/
+*.mv.db
+*.trace.db
+*.lock.db
+
+# User uploads (keep directory, ignore content)
+src/main/resources/static/uploads/*
+!src/main/resources/static/uploads/.gitkeep
+
+# Logs
+*.log
+app-*.log
+run-*.log
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# runtime logs
+*.err

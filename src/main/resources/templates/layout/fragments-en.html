@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+</head>
+<body>
+
+<head th:fragment="pageHeadEn(title)">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="'MORI · ' + ${title}">MORI</title>
+    <meta name="description" content="MORI crafts timeless furniture and home objects in Ningbo, China — solid oak and walnut pieces made with care for modern living."/>
+    <meta name="theme-color" content="#100f0d"/>
+    <meta name="robots" content="index,follow"/>
+    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg(v=20261202)}"/>
+    <link rel="stylesheet" th:href="@{/css/main.css(v=20261202)}"/>
+    <link rel="stylesheet" th:href="@{/css/site-en.css(v=20261202)}"/>
+    <link rel="stylesheet" th:href="@{/css/collection-en.css(v=20261202)}"/>
+</head>
+
+<head th:fragment="pageHeadHomeEn(title)">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="'MORI · ' + ${title}">MORI</title>
+    <meta name="description" content="MORI crafts timeless furniture and home objects in Ningbo, China — solid oak and walnut pieces made with care for modern living. Explore the collection in interactive 3D."/>
+    <meta name="theme-color" content="#100f0d"/>
+    <meta name="robots" content="index,follow"/>
+    <link rel="canonical" th:href="${settings['site_url'] ?: 'https://mori-furniture.cn'}"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content="MORI"/>
+    <meta property="og:title" content="MORI · Crafted for life. Designed for you."/>
+    <meta property="og:description" content="Timeless furniture and home objects made with honest materials and thoughtful craftsmanship."/>
+    <meta property="og:image" th:content="${(settings['site_url'] ?: 'https://mori-furniture.cn') + '/images/v2/hero.jpg'}"/>
+    <meta property="og:url" th:content="${settings['site_url'] ?: 'https://mori-furniture.cn'}"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="MORI · Crafted for life. Designed for you."/>
+    <meta name="twitter:description" content="Timeless furniture and home objects made with honest materials and thoughtful craftsmanship."/>
+    <meta name="twitter:image" th:content="${(settings['site_url'] ?: 'https://mori-furniture.cn') + '/images/v2/hero.jpg'}"/>
+    <link rel="preload" as="image" th:href="@{/images/v2/hero.jpg}"/>
+    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg(v=20261202)}"/>
+    <link rel="stylesheet" th:href="@{/css/main.css(v=20261202)}"/>
+    <link rel="stylesheet" th:href="@{/css/site-en.css(v=20261202)}"/>
+    <link rel="stylesheet" th:href="@{/css/home-v2.css(v=20261202)}"/>
+    <link rel="stylesheet" th:href="@{/css/home-immersive.css(v=20261202)}"/>
+    <script>document.documentElement.className += " js";</script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "MORI",
+            "url": "https://mori-furniture.cn",
+            "logo": "https://mori-furniture.cn/images/favicon.svg",
+            "description": "Timeless furniture and home objects handcrafted in Ningbo, China.",
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Ningbo",
+                "addressRegion": "Zhejiang",
+                "addressCountry": "CN"
+            },
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "telephone": "+86-574-8888-6666",
+                "contactType": "sales",
+                "email": "hello@mori-furniture.cn"
+            }
+        }
+    </script>
+</head>
+
+<header th:fragment="headerEn(active)" class="site-header">
+    <div class="wrap header-inner">
+        <a class="brand" th:href="@{/}">
+            <span class="brand-name">MORI</span>
+        </a>
+
+        <nav class="site-nav" id="siteNav">
+            <a th:href="@{/products}" th:classappend="${active == 'products'} ? 'is-active'">Furniture</a>
+            <a th:href="@{/category/lighting}"
+               th:classappend="${category != null && category.slug == 'lighting'} ? 'is-active'">Lighting</a>
+            <a th:href="@{/category/accessories}"
+               th:classappend="${category != null && category.slug == 'accessories'} ? 'is-active'">Accessories</a>
+            <a th:href="@{/categories}"
+               th:classappend="${active == 'category' && category == null} ? 'is-active'">Collections</a>
+            <a th:href="@{/about}" th:classappend="${active == 'about'} ? 'is-active'">About</a>
+            <a th:href="@{/contact}" th:classappend="${active == 'contact'} ? 'is-active'">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <button type="button" class="icon-btn" id="searchToggle" aria-label="Search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="10.5" cy="10.5" r="7"/>
+                    <path d="M15.8 15.8 21 21"/>
+                </svg>
+            </button>
+            <button type="button" class="icon-btn" id="shareToggle" aria-label="Share">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 15.5V3.2"/>
+                    <path d="m7.2 8 4.8-4.8L16.8 8"/>
+                    <path d="M4.5 12.5v6.3A2.2 2.2 0 0 0 6.7 21h10.6a2.2 2.2 0 0 0 2.2-2.2v-6.3"/>
+                </svg>
+            </button>
+            <button type="button" class="nav-toggle" onclick="toggleNav()">&#9776;</button>
+        </div>
+
+        <div class="search-bar" id="searchBar">
+            <form th:action="@{/products}" method="get">
+                <input type="search" name="keyword" placeholder="Search products" autocomplete="off"/>
+                <button type="submit" class="v2-btn v2-btn-sm">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="share-toast" id="shareToast">Link copied</div>
+
+    <script>
+        (function () {
+            var toggle = document.getElementById('searchToggle');
+            var bar = document.getElementById('searchBar');
+            var share = document.getElementById('shareToggle');
+            var toast = document.getElementById('shareToast');
+
+            if (toggle && bar) {
+                toggle.addEventListener('click', function () {
+                    bar.classList.toggle('is-open');
+                    if (bar.classList.contains('is-open')) {
+                        var input = bar.querySelector('input');
+                        if (input) { input.focus(); }
+                    }
+                });
+            }
+
+            function showToast(text) {
+                if (!toast) { return; }
+                toast.textContent = text;
+                toast.classList.add('is-visible');
+                setTimeout(function () { toast.classList.remove('is-visible'); }, 1800);
+            }
+
+            if (share) {
+                share.addEventListener('click', function () {
+                    var url = window.location.href;
+                    if (navigator.share) {
+                        navigator.share({ title: document.title, url: url }).catch(function () { });
+                        return;
+                    }
+                    if (navigator.clipboard) {
+                        navigator.clipboard.writeText(url).then(function () { showToast('Link copied'); })
+                            .catch(function () { showToast(url); });
+                    } else {
+                        showToast(url);
+                    }
+                });
+            }
+        })();
+    </script>
+</header>
+
+<footer th:fragment="footerEn" class="site-footer">
+    <div class="wrap footer-grid">
+        <div class="footer-brand-col">
+            <div class="footer-brand">MORI</div>
+            <p class="footer-tagline">Timeless design for modern living.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Shop</h4>
+            <a th:href="@{/products}">All Products</a>
+            <a th:href="@{/products}">Sofas &amp; Armchairs</a>
+            <a th:href="@{/products}">Tables</a>
+            <a th:href="@{/products}">Chairs &amp; Stools</a>
+            <a th:href="@{/categories}">Storage</a>
+        </div>
+        <div class="footer-col">
+            <h4>Collections</h4>
+            <a th:href="@{/categories}">New in</a>
+            <a th:href="@{/products}">Bestsellers</a>
+            <a th:href="@{/categories}">The Essentials</a>
+            <a th:href="@{/categories}">Natural Living</a>
+        </div>
+        <div class="footer-col">
+            <h4>About</h4>
+            <a th:href="@{/about}">Our Story</a>
+            <a th:href="@{/about}">Sustainability</a>
+            <a th:href="@{/about}">Craftsmanship</a>
+            <a th:href="@{/contact}">Contact</a>
+        </div>
+    </div>
+    <div class="wrap footer-bottom">
+        <span>&copy; 2026 MORI. All rights reserved.</span>
+        <span>Handcrafted in Ningbo, China</span>
+    </div>
+</footer>
+
+<div th:fragment="floatConsultEn" class="float-consult" id="floatConsult">
+    <button type="button" class="float-consult-btn" id="floatConsultBtn" aria-label="Enquire">
+        Enquire
+    </button>
+    <div class="float-consult-panel" id="floatConsultPanel">
+        <button type="button" class="float-consult-close" id="floatConsultClose" aria-label="Close">&times;</button>
+        <div class="float-consult-item">
+            <div class="float-consult-label">Call</div>
+            <a class="float-consult-value" th:href="'tel:+8657488886666'" th:text="${enPhone}">+86 574 8888 6666</a>
+        </div>
+        <div class="float-consult-item">
+            <div class="float-consult-label">WeChat</div>
+            <div class="float-consult-value" th:text="${settings['contact_wechat']}">WeChat ID</div>
+            <img class="float-consult-qr" th:src="${settings['contact_wechat_qr']}" alt="WeChat QR code" loading="lazy"/>
+        </div>
+        <a class="float-consult-link" th:href="@{/contact}">Send a message</a>
+    </div>
+</div>
+
+<div th:fragment="inquiryModalEn" class="modal-mask" id="inquiryModal" hidden>
+    <div class="modal-card">
+        <button type="button" class="modal-close" onclick="closeModal('inquiryModal')" aria-label="Close">&times;</button>
+        <h3 class="modal-title">Enquire about this piece</h3>
+        <p class="modal-sub">Leave your details and the workshop will reply within one business day.</p>
+        <form th:action="@{/inquiry}" method="post">
+            <input type="hidden" name="back" th:value="${inquiryBack}"/>
+            <input type="hidden" name="productName" id="inqProduct"
+                   th:value="${enName[productName] ?: productName}"/>
+            <label>
+                <span>Name</span>
+                <input type="text" name="name" required maxlength="32" placeholder="Your name"/>
+            </label>
+            <label>
+                <span>Phone</span>
+                <input type="tel" name="phone" maxlength="20" placeholder="With country code"/>
+            </label>
+            <label>
+                <span>Email</span>
+                <input type="email" name="email" maxlength="64" placeholder="Optional"/>
+            </label>
+            <label>
+                <span>Details</span>
+                <textarea name="message" rows="3" maxlength="600" placeholder="Size, finish, delivery timing..."></textarea>
+            </label>
+            <button type="submit" class="btn btn-dark">Send enquiry</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
